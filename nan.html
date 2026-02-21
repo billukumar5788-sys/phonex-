@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Phonex Kanjhawala All Mobile & Electronics</title>
+<style>
+body{font-family:Arial; margin:0; background:#f4f4f4;}
+header{background:#0a3d62; color:white; padding:20px; text-align:center;}
+header h1{margin:0;}
+.container{padding:20px;}
+.products{display:flex; flex-wrap:wrap; gap:20px; justify-content:center;}
+.card{background:white; padding:15px; width:250px; border-radius:10px; box-shadow:0 0 10px gray; text-align:center;}
+.card img{width:100%; height:200px; object-fit:cover;}
+.order-box{background:white; padding:20px; margin:20px; border-radius:10px;}
+input,select,textarea{width:100%; padding:10px; margin-top:10px; font-size:16px;}
+button{background:#25D366; color:white; border:none; padding:12px; margin-top:10px; cursor:pointer; font-size:16px;}
+button:hover{background:green;}
+.location{background:white; padding:20px; margin:20px; text-align:center;}
+.payment{background:white; padding:20px; margin:20px; text-align:center; border-radius:10px;}
+.admin{background:white; padding:20px; margin:20px;}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Phonex Kanjhawala</h1>
+<p>All Mobile & Electronics</p>
+<p>📞 08810440015</p>
+</header>
+
+<div class="container">
+<h2 style="text-align:center;">Our Products</h2>
+<div class="products">
+<div class="card"><img src="phone.jpg"><h3>Mobile</h3></div>
+<div class="card"><img src="ac.jpg"><h3>AC</h3></div>
+<div class="card"><img src="cooler.jpg"><h3>Cooler</h3></div>
+<div class="card"><img src="fridge.jpg"><h3>Fridge</h3></div>
+<div class="card"><img src="washingmachine.jpg"><h3>Washing Machine</h3></div>
+<div class="card"><img src="press.jpg"><h3>Press</h3></div>
+</div>
+</div>
+
+<div class="order-box">
+<h2>🛒 Place Your Order</h2>
+<input id="name" placeholder="Your Name">
+<input id="phone" placeholder="Phone Number">  <script>
+function validatePhone() {
+    var phone = document.getElementById("phone").value;
+
+    // +91 से शुरू और उसके बाद exactly 10 digits
+    var pattern = /^\+91[0-9]{10}$/;
+
+    if(!pattern.test(phone)) {
+        alert("कृपया केवल +91 से शुरू होने वाला valid Indian number डालें।");
+        return false; // Form submit रोक देता है
+    } else {
+        verifyOrder(); // आपकी existing order function call
+    }
+}
+</script>
+<input id="email" placeholder="Email">
+<select id="product">
+<option>Mobile</option>
+<option>AC</option>
+<option>Cooler</option>
+<option>Fridge</option>
+<option>Washing Machine</option>
+<option>Press</option>
+<option>Other</option>
+</select>
+<textarea id="details" placeholder="Write your requirement (Model, Brand, Quantity, etc)"></textarea>
+<button onclick="sendOTP()">Send OTP</button>
+<input id="otp" placeholder="Enter OTP">
+<button onclick="verifyOrder()">Confirm Order</button>
+</div>
+
+<div class="payment">
+<h2>💰 Make Payment</h2>
+<p>Pay via UPI/QR:</p>
+<a href="upi://pay?pa=YOURUPIID@upi&pn=Phonex&cu=INR"><button>Pay Now</button></a>
+</div>
+
+<div class="location">
+<h2>📍 Our Location</h2>
+<iframe src="https://maps.google.com/maps?q=Phonex%20Kanjhawala%20All%20Mobile%20and%20Electronics,%20House%20no%2059,%2060%20kh%20no%20142,%20Kanjhawala,%20Delhi,%20110081&z=17&output=embed" width="100%" height="300"></iframe>
+<p>House no 59, 60 kh no 142,<br>Kanjhawala, Delhi, 110081</p>
+</div>
+
+<div class="admin">
+<h2>Admin Panel (Saved Orders)</h2>
+<button onclick="showOrders()">Show Orders</button>
+<div id="orders"></div>
+</div>
+
+<script>
+var generatedOTP="";
+function sendOTP(){
+generatedOTP=Math.floor(1000+Math.random()*9000);
+alert("Customer OTP is: "+generatedOTP);
+}
+function verifyOrder(){
+var otp=document.getElementById("otp").value;
+if(otp==generatedOTP){
+saveOrder();
+sendWhatsApp();
+alert("Order Confirmed");
+}else{
+alert("Wrong OTP");
+}
+}
+function saveOrder(){
+var order={
+name:name.value,
+phone:phone.value,
+email:email.value,
+product:product.value,
+details:details.value
+};
+var orders=JSON.parse(localStorage.getItem("orders")||"[]");
+orders.push(order);
+localStorage.setItem("orders",JSON.stringify(orders));
+}
+function showOrders(){
+var orders=JSON.parse(localStorage.getItem("orders")||"[]");
+var text="";
+orders.forEach(function(o){
+text+=o.name+" - "+o.phone+" - "+o.product+"<br>";
+});
+document.getElementById("orders").innerHTML=text;
+}
+function sendWhatsApp(){
+var text="New Order%0A"
++"Name:"+name.value+"%0A"
++"Phone:"+phone.value+"%0A"
++"Email:"+email.value+"%0A"
++"Product:"+product.value+"%0A"
++"Details:"+details.value;
+window.open("https://wa.me/918810440015?text="+text);
+}
+</script>
+
+</body>
+</html>
